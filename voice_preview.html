@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON FIST — Voice Preview</title>
+<style>
+:root{--bg:#070409;--panel:#140b12;--line:#4a261b;--gold:#ffd36b;--ink:#e8d4b8;--dim:#9b7d63}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#241018,#070409 60%);color:var(--ink);font:14px/1.5 "Microsoft YaHei",Arial,sans-serif;min-height:100vh}
+header{padding:28px 28px 12px;border-bottom:1px solid #2a1510}
+h1{margin:0;font:44px Impact,"Arial Black",sans-serif;letter-spacing:.08em;color:#fff1c6;text-shadow:0 0 24px rgba(255,90,20,.55)}
+p{margin:6px 0 0;color:var(--dim);font-size:13px}
+main{padding:20px 28px 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,rgba(24,12,18,.96),rgba(10,6,10,.96));border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 10px;font:24px Impact,"Arial Black",sans-serif;letter-spacing:.08em;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+button{appearance:none;border:1px solid rgba(255,211,107,.32);background:#1c1016;color:var(--ink);border-radius:7px;padding:9px 10px;text-align:left;font:12px Consolas,"Microsoft YaHei",monospace;cursor:pointer;transition:.15s}
+button:hover{background:#2b171d;border-color:var(--gold);color:#fff1c6}
+button.playing{background:#7a2418;border-color:#ffd36b;color:#fff}
+.note{max-width:980px;margin:0 28px 28px;padding:12px 14px;border-left:3px solid #7a2418;background:rgba(20,10,14,.7);color:var(--dim);font-size:12px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <h1>NEON FIST · VOICE PREVIEW</h1>
+  <p>40 条日语战斗语音 · Kokoro-82M (Apache-2.0) 离线生成 · 点击试听</p>
+</header>
+<main id="root"></main>
+<div class="note">
+  没有截取任何原版游戏/动画/影视配音。语音为本项目 TTS 合成输出，
+  许可证见 <a href="voice/LICENSE_VOICE.txt">voice/LICENSE_VOICE.txt</a>。
+  商业发行前请再次确认 Kokoro-82M 与 voice embedding 的最新条款。
+</div>
+<script>
+const CHARS=[
+ ['p1','REKKA','#e33b2e'],
+ ['p2','KAGE','#8b2bd6'],
+ ['p3','AKANE','#e02e86'],
+ ['p4','GORO','#f2b21b']
+];
+const LINES=[
+ ['intro','开场'],['win','胜利'],['special','必杀'],['super','超必杀'],
+ ['punch','拳'],['kick','腿'],['hit','受击'],['ko','KO'],
+ ['taunt','挑衅'],['throw','投技']
+];
+const ANN=[
+ ['round1','ROUND 1'],['round2','ROUND 2'],['round3','ROUND 3'],['final','FINAL ROUND'],
+ ['fight','FIGHT'],['ko','K.O.'],['timeup','TIME UP'],['superfinish','SUPER FINISH'],['winner','WINNER']
+];
+let current=null;
+const root=document.getElementById('root');
+for(const [key,name,color] of CHARS){
+  const card=document.createElement('section');card.className='card';
+  card.innerHTML=`<h2 style="color:${color}">${name}</h2><div class="grid"></div>`;
+  const grid=card.querySelector('.grid');
+  for(const [line,label] of LINES){
+    const b=document.createElement('button');
+    b.textContent=`${label} / ${line}`;
+    b.onclick=()=>{
+      if(current){current.audio.pause();current.btn.classList.remove('playing');}
+      const audio=new Audio(`voice/${key}_${line}.wav`);
+      audio.volume=.9;
+      audio.onended=()=>b.classList.remove('playing');
+      audio.play().catch(()=>{b.textContent=label+' / 无法播放';});
+      b.classList.add('playing');current={audio,btn:b};
+    };
+    grid.appendChild(b);
+  }
+  root.appendChild(card);
+}
+{
+  const card=document.createElement('section');card.className='card';
+  card.innerHTML='<h2 style="color:#ffd36b">ANNOUNCER</h2><div class="grid"></div>';
+  const grid=card.querySelector('.grid');
+  for(const [line,label] of ANN){
+    const b=document.createElement('button');
+    b.textContent=`${label}`;
+    b.onclick=()=>{
+      if(current){current.audio.pause();current.btn.classList.remove('playing');}
+      const audio=new Audio(`voice/announcer_${line}.wav`);
+      audio.volume=.9; audio.onended=()=>b.classList.remove('playing');
+      audio.play().catch(()=>{}); b.classList.add('playing'); current={audio,btn:b};
+    };
+    grid.appendChild(b);
+  }
+  root.appendChild(card);
+}
+</script>
+</body>
+</html>

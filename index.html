@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050207">
+<meta name="description" content="NEON FIST — 80s 动画风格街机格斗。4 名角色、3 张舞台、街机模式、VS CPU、本地 2P、训练模式、4 套超必杀演出。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEON FIST">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="NEON FIST — 烈拳伝説">
+<meta property="og:description" content="80s 动画街机格斗：4 角色、3 舞台、4 套超必杀、KO 终结特写。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEON FIST">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEON FIST — 80s anime arcade fighter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEON FIST — 烈拳伝説">
+<meta name="twitter:description" content="80s 动画街机格斗：4 角色、3 舞台、4 套超必杀、KO 终结特写。">
+<meta name="twitter:image" content="assets/og.jpg">
+<meta name="author" content="NEON FIST PROJECT">
+<title>NEON FIST — 烈拳伝説</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" as="image" href="assets/title_bg.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--scan-opacity:.55;--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-bottom,0px);--btn:clamp(46px,7.2vmin,62px);--dpad:clamp(42px,6.4vmin,56px)}
+  html,body{margin:0;width:100%;height:100%;background:#050207;overflow:hidden;overscroll-behavior:none}
+  body{display:flex;align-items:center;justify-content:center;font-family:"Microsoft YaHei",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #wrap{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:#050207;overflow:hidden;box-shadow:0 0 80px #000}
+  canvas{display:block;width:100%;height:100%;image-rendering:auto;touch-action:none}
+  #wrap:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+    background:radial-gradient(ellipse at 50% 48%,transparent 38%,rgba(0,0,0,.18) 68%,rgba(0,0,0,.65) 100%)}
+  #wrap:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px);
+    mix-blend-mode:multiply;opacity:var(--scan-opacity,.55)}
+  #hint{position:absolute;right:14px;bottom:10px;z-index:8;color:#b99a78;font:10px Consolas,monospace;letter-spacing:.18em;opacity:.8;pointer-events:none}
+  html.touch #hint{display:none}
+  #loading{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#050207;color:#ffd37b;font:24px Impact, "Arial Black";letter-spacing:.2em;text-align:center;flex-direction:column;gap:14px}
+  #loading small{font:12px Consolas,monospace;letter-spacing:.16em;color:#b99a78}
+  #fatal{display:none;position:absolute;inset:0;z-index:55;background:#050207;color:#ffd37b;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:30px;font:16px "Microsoft YaHei",Arial}
+  #fatal button{background:#ff6a2a;color:#1a0505;border:0;border-radius:4px;padding:12px 22px;font:700 16px "Microsoft YaHei";cursor:pointer}
+  #touch{display:none;position:absolute;inset:0;z-index:20;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none}
+  html.touch #touch{display:block}
+  #touch button{position:relative;border:1px solid rgba(255,211,120,.5);background:rgba(12,7,10,.5);color:#ffe7b0;border-radius:50%;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:700 14px "Microsoft YaHei",Arial;touch-action:none;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 0 2px rgba(0,0,0,.25) inset}
+  #touch button.on{background:rgba(255,96,32,.55);border-color:#ffe7b0;color:#fff}
+  #pad{position:absolute;left:calc(var(--safe-l) + 16px);bottom:calc(var(--safe-b) + 16px);width:calc(var(--dpad)*3);height:calc(var(--dpad)*3)}
+  #pad button{position:absolute;width:var(--dpad);height:var(--dpad);font-size:calc(var(--dpad)*.38)}
+  #pad .up{left:var(--dpad);top:0}
+  #pad .left{left:0;top:var(--dpad)}
+  #pad .down{left:var(--dpad);top:calc(var(--dpad)*2)}
+  #pad .right{left:calc(var(--dpad)*2);top:var(--dpad)}
+  #acts{position:absolute;right:calc(var(--safe-r) + 16px);bottom:calc(var(--safe-b) + 16px);display:grid;grid-template-columns:repeat(5,var(--btn));grid-template-rows:calc(var(--btn)*.78) var(--btn);gap:8px}
+  #acts button{position:relative;width:var(--btn);height:var(--btn);font-size:calc(var(--btn)*.28)}
+  #acts .a{grid-column:2;grid-row:1;width:calc(var(--btn)*.78);height:calc(var(--btn)*.78);justify-self:center;font-size:calc(var(--btn)*.32)}
+  #acts .b{grid-column:5;grid-row:1;width:calc(var(--btn)*.78);height:calc(var(--btn)*.78);justify-self:center;font-size:calc(var(--btn)*.32)}
+  #acts .p{grid-column:1;grid-row:2}
+  #acts .k{grid-column:2;grid-row:2}
+  #acts .sp{grid-column:3;grid-row:2;border-color:#ff8b4a;color:#ffd6a8}
+  #acts .c{grid-column:4;grid-row:2;font-size:calc(var(--btn)*.26)}
+  #acts .h{grid-column:5;grid-row:2;border-color:#9fe8ff;color:#d8f6ff;font-size:calc(var(--btn)*.26)}
+  #util{position:absolute;right:calc(var(--safe-r) + 10px);top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;gap:7px;pointer-events:none}
+  #touch.menu #pad{display:none}
+  #touch.menu #acts{grid-template-columns:var(--btn) var(--btn);grid-template-rows:var(--btn);gap:10px}
+  #touch.menu #acts .a{grid-column:1;grid-row:1;width:var(--btn);height:var(--btn);justify-self:auto;font-size:calc(var(--btn)*.32)}
+  #touch.menu #acts .b{grid-column:2;grid-row:1;width:var(--btn);height:var(--btn);justify-self:auto;font-size:calc(var(--btn)*.32)}
+  #touch.menu #acts .p,#touch.menu #acts .k,#touch.menu #acts .sp,#touch.menu #acts .c,#touch.menu #acts .h{display:none}
+  #touch.menu #mobilehint{display:none}
+  #touch.cinematic #pad,#touch.cinematic #acts{opacity:.12;pointer-events:none}
+  #touch.cinematic #mobilehint{display:none}
+  #touch.live #util{display:none}
+  #touch.live #acts .a{display:none}
+  #touch.cinematic #util{display:none}
+  #touch #maxbtn{display:none;position:absolute;left:50%;bottom:calc(var(--safe-b) + 62px);transform:translateX(-50%);width:58px;height:38px;border-radius:8px;font:700 11px Consolas,monospace}
+  #touch.live.training #maxbtn{display:flex}
+  #util button{position:relative;width:38px;height:38px;border-radius:8px;pointer-events:auto;font-size:17px}
+  #mobilehint{position:absolute;left:50%;bottom:calc(var(--safe-b) + 8px);transform:translateX(-50%);color:#c9a87d;font:10px Consolas,monospace;letter-spacing:.1em;text-align:center;pointer-events:none;white-space:nowrap}
+  #rotate{display:none;position:absolute;inset:0;z-index:45;background:rgba(5,2,7,.96);color:#ffd37b;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;font:700 22px "Microsoft YaHei";letter-spacing:.12em}
+  #rotate span{font:12px Consolas,monospace;color:#b99a78;letter-spacing:.2em}
+  @media (orientation:portrait){ html.touch #rotate{display:flex} }
+  @media (max-height:460px){ :root{--btn:48px;--dpad:42px} #util button{width:32px;height:32px;font-size:14px} }
+  #rushfx{position:absolute;inset:0;z-index:18;pointer-events:none;overflow:hidden;opacity:0;display:none}
+  #rushfx.on{display:block;animation:rushfxIn .62s ease-out both}
+  #rushfx .speed{position:absolute;z-index:1;inset:-30%;background:repeating-conic-gradient(from 3deg,rgba(255,250,220,.9) 0 1.4deg,transparent 1.4deg 7deg);mask-image:radial-gradient(circle at 50% 48%,rgba(0,0,0,.15) 0 18%,#000 42%,transparent 78%);-webkit-mask-image:radial-gradient(circle at 50% 48%,rgba(0,0,0,.15) 0 18%,#000 42%,transparent 78%);animation:rushfxSpin .7s linear infinite;mix-blend-mode:screen}
+  #rushfx .flash{position:absolute;z-index:8;inset:0;background:#fff;animation:rushfxFlash .5s ease-out both}
+  #rushfx .kanji{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Yu Gothic","Microsoft YaHei",sans-serif;font-weight:900;font-size:32vw;line-height:1;color:#fff;opacity:.9;-webkit-text-stroke:10px #14040a;text-shadow:0 0 .16em #fff,0 0 .42em var(--rush-c,#ff6a2a),0 0 .8em var(--rush-c,#ff6a2a);animation:rushfxKanji .62s cubic-bezier(.2,.9,.2,1) both}
+  #rushfx .bars{position:absolute;z-index:5;inset:0;pointer-events:none}
+  #rushfx .bars:before,#rushfx .bars:after{content:"";position:absolute;left:0;right:0;height:9%;background:#050207}
+  #rushfx .bars:before{top:0} #rushfx .bars:after{bottom:0}
+  #rushfx .label{position:absolute;z-index:6;left:50%;bottom:12%;transform:translateX(-50%);font:900 28px Impact,"Arial Black";letter-spacing:.4em;color:#fff;text-shadow:0 0 .2em var(--rush-c,#ff6a2a)}
+  @keyframes rushfxIn{0%{opacity:0}8%{opacity:1}70%{opacity:1}100%{opacity:0}}
+  @keyframes rushfxFlash{0%{opacity:.85}100%{opacity:0}}
+  @keyframes rushfxSpin{from{transform:rotate(0)}to{transform:rotate(9deg)}}
+  @keyframes rushfxKanji{0%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}35%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1600" height="900" aria-label="NEON FIST game canvas"></canvas>
+  <div id="rushfx" aria-hidden="true"><div class="speed"></div><div class="kanji"></div><div class="bars"></div><div class="label">SUPER ARTS</div><div class="flash"></div></div>
+  <div id="hint">M 静音 ・ F 全屏 ・ ESC 暂停</div>
+  <div id="touch" aria-label="触屏控制">
+    <div id="pad">
+      <button class="up" data-dir="up" aria-label="上">▲</button>
+      <button class="left" data-dir="left" aria-label="左">◀</button>
+      <button class="down" data-dir="down" aria-label="下">▼</button>
+      <button class="right" data-dir="right" aria-label="右">▶</button>
+    </div>
+    <div id="acts">
+      <button class="a" data-key="Enter" aria-label="确认 A">A</button>
+      <button class="b" data-key="Escape" aria-label="返回 B">B</button>
+      <button class="p" data-key="KeyJ" aria-label="拳">拳</button>
+      <button class="k" data-key="KeyK" aria-label="腿">腿</button>
+      <button class="sp" data-key="KeyL" aria-label="必杀">必杀</button>
+      <button class="c" data-key="KeyC" aria-label="蹲防">蹲</button>
+      <button class="h" data-key="KeyH" aria-label="投技">投</button>
+    </div>
+    <div id="util">
+      <button data-act="fullscreen" aria-label="全屏">⛶</button>
+      <button data-key="KeyM" aria-label="静音">🔊</button>
+      <button data-key="Escape" aria-label="暂停">Ⅱ</button>
+    </div>
+    <button id="maxbtn" data-key="KeyU" aria-label="训练满气">MAX</button>
+    <div id="mobilehint">A 确认 · B 返回 · 方向键移动</div>
+    <div id="rotate">请横屏游玩<br><span>ROTATE DEVICE</span></div>
+  </div>
+  <div id="loading">LOADING...<small id="loadsub">准备素材</small></div>
+  <div id="fatal">
+    <div>游戏加载失败或浏览器过旧。</div>
+    <div style="font-size:13px;color:#b99a78">请使用最新版 Edge / Chrome / Safari，并允许加载本地图片。</div>
+    <button onclick="location.reload()">重新加载</button>
+  </div>
+</div>
+<noscript><div style="position:fixed;inset:0;background:#050207;color:#ffd37b;display:flex;align-items:center;justify-content:center;font:18px 'Microsoft YaHei'">需要启用 JavaScript 才能运行 NEON FIST。</div></noscript>
+<script>
+  (function(){
+    var touch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    if(touch) document.documentElement.classList.add('touch');
+    window.__isTouch = !!touch;
+  })();
+</script>
+<script src="sprite_boxes.js?v=41"></script>
+<script src="sprite_polys.js?v=41"></script>
+<script src="game.js?v=41"></script>
+</body>
+</html>

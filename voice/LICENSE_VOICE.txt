@@ -1,0 +1,24 @@
+NEON FIST — Voice Pack License / 语音包说明
+
+生成方式
+- 使用 Kokoro-82M TTS 模型离线生成，模型许可证 Apache License 2.0。
+- 模型主页：https://huggingface.co/hexgrad/Kokoro-82M
+- ONNX 运行：https://github.com/thewh1teagle/kokoro-onnx
+- 项目中的 40 条 WAV 为 TTS 合成输出，不是真人演员录音，也没有截取任何游戏/动画/影视的原版配音。
+
+内容
+- 4 名角色 × 10 条：intro / win / special / super / punch / kick / hit / ko / taunt / throw
+- 9 条英文 ARCADE 播报：ROUND 1/2/3、FINAL ROUND、FIGHT、K.O.、TIME UP、SUPER FINISH、WINNER
+- 台词为本项目原创短句与招式名。
+
+使用限制
+- 本项目语音可随游戏本体一起分发。
+- 若将本游戏用于商业发行，请自行再次确认 Kokoro-82M 及其 voice embedding 的最新许可证条款，并保留本文件与模型署名。
+- 不要把这些语音声称为某位真实演员/声优的表演。
+
+音乐说明
+- 当前 BGM/音效仍由游戏内 Web Audio 实时合成，没有使用任何第三方音乐模型输出。
+- 可商用友好的开源音乐模型建议：ACE-Step (Apache-2.0)。
+- Stable Audio Open 使用 Stability AI Community License（通常限制非商业）；
+  MusicGen 的代码为 MIT，但官方权重常见 CC-BY-NC-4.0。
+  在确认最终许可证前，不建议直接把后两者的输出用于商业发行。

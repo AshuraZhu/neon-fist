@@ -1,0 +1,27 @@
+NEON FIST — AI BGM License / 音乐说明
+
+生成模型
+- ACE-Step v1-3.5B
+- 许可证：Apache License 2.0
+- 模型主页：https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B
+- 项目地址：https://github.com/ACE-Step/ACE-Step
+- 使用官方模型在本地生成，没有输入任何第三方歌曲、采样或受版权保护的旋律。
+
+曲目
+- music/harbor.mp3   BURNING DOCKS 舞台 59 秒无缝循环
+- music/neon.mp3     NEON RAIN 舞台 59 秒无缝循环
+- music/factory.mp3  STEEL FURNACE 舞台 59 秒无缝循环
+- music/menu.mp3     标题/菜单 27 秒循环
+- MP3：160 kbps，48 kHz
+
+提示词方向
+- Harbor：80s anime arcade、燃烧港口、funky synth bass、gated drums、brass stabs
+- Neon：80s synthwave、霓虹雨夜、analog arpeggio、glassy pads
+- Factory：industrial 80s anime、钢铁炉、taiko drums、distorted synth
+- Menu：80s arcade attract mode、heroic synth fanfare
+
+使用注意
+- 这是 AI 生成音乐，不是真人作曲/演奏。
+- ACE-Step 为 Apache-2.0；商业发行前仍建议自行做原创性检索并保留本文件与模型署名。
+- 游戏内使用 HTML Audio 循环播放；M 静音会同时停止 BGM。
+- 模型本体没有打进游戏包，只打包了生成后的 MP3。

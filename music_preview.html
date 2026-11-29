@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON FIST — AI BGM Preview</title>
+<style>
+body{margin:0;background:radial-gradient(circle at 50% 0,#26131b,#070409 62%);color:#e8d4b8;font:14px/1.6 "Microsoft YaHei",Arial,sans-serif;min-height:100vh}
+header{padding:30px 28px 16px;border-bottom:1px solid #2a1510}
+h1{margin:0;font:46px Impact,"Arial Black",sans-serif;letter-spacing:.08em;color:#fff1c6;text-shadow:0 0 28px rgba(255,90,20,.5)}
+p{margin:6px 0;color:#9b7d63}
+main{padding:24px 28px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;max-width:1200px}
+.card{background:linear-gradient(160deg,#190d15,#0b070c);border:1px solid #4a261b;border-radius:10px;padding:16px 18px}
+h2{margin:0 0 4px;font:26px Impact,"Arial Black",sans-serif;letter-spacing:.08em}
+.desc{color:#9b7d63;font-size:12px;min-height:34px}
+audio{width:100%;margin-top:12px;filter:sepia(.2) saturate(1.1)}
+.note{max-width:960px;margin:0 28px 30px;padding:12px 14px;border-left:3px solid #7a2418;background:rgba(20,10,14,.7);color:#9b7d63;font-size:12px}
+a{color:#ffd36b}
+</style>
+</head>
+<body>
+<header>
+  <h1>NEON FIST · AI BGM</h1>
+  <p>ACE-Step v1-3.5B · Apache-2.0 · 本地生成 · 59 秒舞台循环 / 27 秒菜单</p>
+</header>
+<main>
+  <section class="card"><h2 style="color:#ff9d2e">BURNING DOCKS</h2><div class="desc">80s anime arcade · funky synth bass · gated drums · brass stabs · 120 BPM</div><audio controls loop src="music/harbor.mp3"></audio></section>
+  <section class="card"><h2 style="color:#c8a2ff">NEON RAIN</h2><div class="desc">80s synthwave · analog arpeggio · glassy pads · 105 BPM</div><audio controls loop src="music/neon.mp3"></audio></section>
+  <section class="card"><h2 style="color:#ff6a3e">STEEL FURNACE</h2><div class="desc">industrial 80s anime · taiko drums · distorted synth · 138 BPM</div><audio controls loop src="music/factory.mp3"></audio></section>
+  <section class="card"><h2 style="color:#ffd36b">MENU / ATTRACT</h2><div class="desc">heroic synth fanfare · arcade attract mode · 27 秒</div><audio controls loop src="music/menu.mp3"></audio></section>
+</main>
+<div class="note">
+  音乐由 ACE-Step v1-3.5B 在本地生成，模型许可证 Apache-2.0；没有输入任何第三方歌曲或采样。
+  详见 <a href="music/LICENSE_MUSIC.txt">music/LICENSE_MUSIC.txt</a>。
+</div>
+</body>
+</html>
